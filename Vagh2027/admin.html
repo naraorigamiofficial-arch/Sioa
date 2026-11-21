@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAGH 2027 · Organiser desk | SIOA</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#280907">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/home-editorial.css?v=20261004d">
+  <link rel="stylesheet" href="assets/vagh2027.css?v=20261121">
+  <style>
+    .adm { width: min(1320px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 80px; }
+    .adm h1 { margin: 10px 0 24px; font-size: clamp(34px, 4vw, 48px); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    .stat b { display: block; font: 500 32px/1.1 var(--serif); color: var(--gold-light); }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .bar input, .bar select { min-height: 40px; padding: 8px 12px; border: 1px solid #5d3f25; border-radius: 5px; background: #1c0a07; color: var(--text); font: 400 13px var(--sans); }
+    .bar input { flex: 1 1 240px; }
+    .bar .button { min-height: 40px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #4a2c1a; text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: #2a0e09; color: var(--gold); font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+    tr:hover td { background: #2a0f0a; }
+    td .muted { color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 10px; white-space: nowrap; }
+    .pill.paid { border-color: #6fa36a; color: #b9dcb4; }
+    .pill.pending { color: var(--muted); }
+    .pill.refunded, .pill.failed { border-color: #b3584b; color: #f2c3b8; }
+    td select, td input { width: 100%; min-width: 110px; padding: 6px 8px; border: 1px solid #5d3f25; border-radius: 4px; background: #1c0a07; color: var(--text); font: 400 12px var(--sans); }
+    td .save { margin-top: 6px; padding: 5px 10px; border: 1px solid var(--gold); border-radius: 4px; background: transparent; color: var(--gold-light); font-size: 11px; cursor: pointer; }
+    td .save:disabled { opacity: .5; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="SIOA home">SIOA</a>
+    <nav class="primary-nav" aria-label="Primary navigation"><a href="Vagh2027/">VAGH 2027</a><a href="Vagh2027/register.html">Registration</a></nav>
+    <div class="header-actions"><a class="account-link" id="accountLink" href="login/login.html?next=/Vagh2027/admin.html">Sign in</a></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Menu <span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true"><a href="Vagh2027/">VAGH 2027</a><a id="mobileAccountLink" href="login/login.html?next=/Vagh2027/admin.html">Sign in</a></nav>
+  </header>
+
+  <main class="adm">
+    <p class="eyebrow">VAGH 2027 · Organiser desk</p>
+    <h1>Registrations &amp; shipping</h1>
+
+    <section class="v27-state" id="gate">
+      <p id="gateMsg">Checking access…</p>
+    </section>
+
+    <div id="desk" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="bar">
+        <input id="q" type="search" placeholder="Search name, email, ticket, phone, city, PIN…">
+        <select id="fStatus"><option value="paid">Paid</option><option value="pending">Pending (not paid)</option><option value="refunded">Refunded</option><option value="">All statuses</option></select>
+        <select id="fShip"><option value="">All shipping</option><option value="to_pack">To pack</option><option value="packed">Packed</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="returned">Returned</option><option value="not_applicable">Abroad (no paper)</option></select>
+        <select id="fCat"><option value="">All categories</option><option value="folding">Folding</option><option value="designing">Designing</option></select>
+        <button class="button button-secondary" id="csvBtn" type="button">Export CSV</button>
+        <button class="button button-secondary" id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <p class="muted" id="count" style="color:var(--muted);font-size:12px;margin:0 0 10px"></p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Ticket</th><th>Status</th><th>Participant</th><th>Categories</th><th>Paid</th><th>Ship to</th><th>Shipping</th><th>Courier / tracking / notes</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/home-editorial.js?v=20261004c"></script>
+  <script>
+  (() => {
+    const sb = window.supabase.createClient('https://zbgvgzzaejaxrgcjjovc.supabase.co', 'sb_publishable_gCLTB6WM95Iw6Txcf2fjCA_5fnXPw77');
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const money = (m, c) => c === 'INR' ? '₹' + (m / 100).toLocaleString('en-IN') : '$' + (m / 100).toFixed(2);
+    const SHIP = ['to_pack', 'packed', 'shipped', 'delivered', 'returned'];
+    let all = [];
+
+    async function load() {
+      const { data, error } = await sb.from('vagh2027_registrations').select('*').order('created_at', { ascending: false });
+      if (error) { $('gateMsg').textContent = 'Could not load: ' + error.message; return; }
+      all = data || [];
+      stats(); render();
+    }
+
+    function stats() {
+      const paid = all.filter(r => r.status === 'paid');
+      const inr = paid.filter(r => r.currency === 'INR').reduce((s, r) => s + r.amount_minor, 0);
+      const usd = paid.filter(r => r.currency === 'USD').reduce((s, r) => s + r.amount_minor, 0);
+      const packsLeft = paid.filter(r => r.shipping_status === 'to_pack' || r.shipping_status === 'packed').reduce((s, r) => s + r.paper_packs, 0);
+      const fold = paid.filter(r => r.categories.includes('folding')).length;
+      const des = paid.filter(r => r.categories.includes('designing')).length;
+      const cards = [
+        [paid.length, 'Paid tickets'], [money(inr, 'INR'), 'Collected (INR)'], [money(usd, 'USD'), 'Collected (USD)'],
+        [fold, 'Folding entrants'], [des, 'Designing entrants'], [packsLeft, 'Paper packs still to ship'],
+        [paid.filter(r => r.residence === 'abroad').length, 'Abroad'], [all.filter(r => r.status === 'pending').length, 'Started, not paid'],
+      ];
+      $('stats').innerHTML = cards.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+    }
+
+    function filtered() {
+      const q = $('q').value.trim().toLowerCase(), st = $('fStatus').value, sh = $('fShip').value, cat = $('fCat').value;
+      return all.filter(r => (!st || r.status === st) && (!sh || r.shipping_status === sh) && (!cat || r.categories.includes(cat)) &&
+        (!q || [r.ticket_code, r.full_name, r.artist_name, r.email, r.phone, r.city, r.state, r.pincode, r.country, r.tracking_number].join(' ').toLowerCase().includes(q)));
+    }
+
+    function render() {
+      const list = filtered();
+      $('count').textContent = `${list.length} of ${all.length} registrations`;
+      $('rows').innerHTML = list.map(r => {
+        const addr = r.residence === 'india'
+          ? `${esc(r.address_line1)}${r.address_line2 ? ', ' + esc(r.address_line2) : ''}<br>${esc(r.city)}, ${esc(r.state)} ${esc(r.pincode)}`
+          : `<span class="muted">Abroad: ${esc(r.city ? r.city + ', ' : '')}${esc(r.country)} (${esc(r.origin_basis)})</span>`;
+        const ship = r.status !== 'paid' || r.residence !== 'india'
+          ? `<span class="muted">${r.residence === 'india' ? '-' : 'No paper'}</span>`
+          : `<select data-f="ship">${SHIP.map(s => `<option ${s === r.shipping_status ? 'selected' : ''}>${s}</option>`).join('')}</select><div class="muted" style="margin-top:4px">${r.paper_packs} pack(s)</div>`;
+        const edit = r.status !== 'paid' ? '' :
+          `<input data-f="courier" placeholder="Courier" value="${esc(r.courier)}"><input data-f="tracking" placeholder="Tracking no." value="${esc(r.tracking_number)}" style="margin-top:4px"><input data-f="notes" placeholder="Notes" value="${esc(r.staff_notes)}" style="margin-top:4px"><button class="save" data-id="${esc(r.id)}">Save</button>`;
+        return `<tr data-row="${esc(r.id)}">
+          <td><strong>${esc(r.ticket_code || '-')}</strong><div class="muted">${new Date(r.created_at).toLocaleDateString('en-IN')}</div></td>
+          <td><span class="pill ${esc(r.status)}">${esc(r.status)}</span></td>
+          <td>${esc(r.full_name)}${r.artist_name ? `<div class="muted">aka ${esc(r.artist_name)}</div>` : ''}<div class="muted">${esc(r.email)}</div><div class="muted">${esc(r.phone)}</div>${r.age ? `<div class="muted">Age ${esc(r.age)}</div>` : ''}</td>
+          <td>${r.categories.map(esc).join(' + ')}</td>
+          <td>${money(r.amount_minor, r.currency)}${r.razorpay_payment_id ? `<div class="muted">${esc(r.razorpay_payment_id)}</div>` : ''}</td>
+          <td>${addr}</td><td>${ship}</td><td>${edit}</td></tr>`;
+      }).join('') || '<tr><td colspan="8" class="muted">No registrations match.</td></tr>';
+    }
+
+    $('rows').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.save'); if (!btn) return;
+      const tr = btn.closest('tr'), r = all.find(x => x.id === btn.dataset.id);
+      const get = (f) => { const el = tr.querySelector(`[data-f="${f}"]`); return el ? el.value : null; };
+      btn.disabled = true; btn.textContent = 'Saving…';
+      const { data, error } = await sb.rpc('vagh2027_staff_update_shipping', {
+        p_id: r.id, p_shipping_status: get('ship') || r.shipping_status, p_courier: get('courier') || '', p_tracking: get('tracking') || '', p_notes: get('notes') || '',
+      });
+      btn.disabled = false;
+      if (error) { btn.textContent = 'Error'; alert(error.message); return; }
+      Object.assign(r, data); btn.textContent = 'Saved ✓'; stats();
+      setTimeout(() => { btn.textContent = 'Save'; }, 1500);
+    });
+
+    $('csvBtn').addEventListener('click', () => {
+      const cols = ['ticket_code', 'status', 'full_name', 'artist_name', 'email', 'phone', 'age', 'instagram', 'categories', 'residence', 'country', 'origin_basis', 'address_line1', 'address_line2', 'city', 'state', 'pincode', 'paper_packs', 'shipping_status', 'courier', 'tracking_number', 'currency', 'amount_minor', 'razorpay_payment_id', 'paid_at', 'created_at', 'staff_notes'];
+      const cell = (v) => { let s = Array.isArray(v) ? v.join('+') : (v == null ? '' : String(v)); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+      const csv = [cols.join(','), ...filtered().map(r => cols.map(c => cell(r[c])).join(','))].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+      a.download = `vagh2027-registrations-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click(); URL.revokeObjectURL(a.href);
+    });
+
+    ['q', 'fStatus', 'fShip', 'fCat'].forEach(id => $(id).addEventListener('input', render));
+    $('refreshBtn').addEventListener('click', load);
+
+    (async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) { $('gateMsg').innerHTML = 'Please <a href="login/login.html?next=/Vagh2027/admin.html" style="color:var(--gold-light)">sign in</a> with an organiser account.'; return; }
+      const { data: ok } = await sb.rpc('is_sioa_staff');
+      if (!ok) { $('gateMsg').textContent = 'This account is not on the SIOA organiser list.'; return; }
+      $('gate').hidden = true; $('desk').hidden = false;
+      load();
+    })();
+  })();
+  </script>
+</body>
+</html>

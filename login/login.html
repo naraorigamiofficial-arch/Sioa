@@ -781,9 +781,15 @@
         "sb_publishable_gCLTB6WM95Iw6Txcf2fjCA_5fnXPw77"
     );
 
+    // Where to go after signing in: a same-site path passed as ?next=/path (defaults to the dashboard).
+    const NEXT_URL = (() => {
+        const n = new URLSearchParams(location.search).get('next') || '';
+        return /^\/(?!\/)[A-Za-z0-9\/._-]*(\?[A-Za-z0-9=&._-]*)?$/.test(n) ? n : '/dashbord/index.html';
+    })();
+
     (async () => {
         const { data: { user } } = await sb.auth.getUser();
-        if (user) window.location.href = "/dashbord/index.html";
+        if (user) window.location.href = NEXT_URL;
     })();
 // Ensure you use the correct client variable 'sb'
 async function sendPasswordReset(email) {
@@ -826,7 +832,7 @@ async function sendPasswordReset(email) {
     async function loginWithGoogle() {
         const { error } = await sb.auth.signInWithOAuth({
             provider: 'google',
-            options: { redirectTo: window.location.origin + '/dashbord/index.html' }
+            options: { redirectTo: window.location.origin + NEXT_URL }
         });
         if (error) alert('Google sign-in failed: ' + error.message);
     }
@@ -852,7 +858,7 @@ async function sendPasswordReset(email) {
             showMsg('login-msg', error.message, 'error');
         } else {
             showMsg('login-msg', 'Signed in! Redirecting…', 'success');
-            setTimeout(() => window.location.href = '/dashbord/index.html', 800);
+            setTimeout(() => window.location.href = NEXT_URL, 800);
         }
     });
 

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · VAGH 2027 | SIOA</title>
+  <meta name="description" content="Register for VAGH 2027, India's national origami competition. ₹299 per category with a paper pack, or $5 from abroad.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#280907">
+  <link rel="canonical" href="https://sioa.art/Vagh2027/register.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/home-editorial.css?v=20261004d">
+  <link rel="stylesheet" href="assets/vagh2027.css?v=20261121">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="SIOA home">SIOA</a>
+    <nav class="primary-nav" aria-label="Primary navigation"><a href="/#about">About</a><a href="net/index.html">Artists</a><a href="competition/" aria-current="page">Competition</a><a href="Blog/index.html">Magazine</a></nav>
+    <div class="header-actions"><a class="account-link" id="accountLink" href="login/login.html">Sign in</a><a class="join-link" href="Vagh2027/">VAGH 2027 <span aria-hidden="true">↗</span></a></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Menu <span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true"><a href="/#about">About SIOA</a><a href="net/index.html">Artists</a><a href="competition/" aria-current="page">Competition</a><a href="Blog/index.html">Magazine</a><a id="mobileAccountLink" href="login/login.html">Sign in</a><a href="Vagh2027/">About VAGH 2027</a></nav>
+  </header>
+
+  <main class="v27-reg">
+    <div class="v27-reg-head">
+      <p class="eyebrow">VAGH 2027 · Registration</p>
+      <h1>Get your ticket</h1>
+      <p>One registration per person. Choose your categories, tell us where to send your paper, and pay securely through Razorpay.</p>
+    </div>
+
+    <!-- Loading -->
+    <section class="v27-state" id="st-loading"><p>Loading…</p></section>
+
+    <!-- Not signed in -->
+    <section class="v27-state" id="st-signin" hidden>
+      <p class="eyebrow">Step one</p>
+      <h2>Sign in to register</h2>
+      <p>Your ticket is saved to your free SIOA account, and you'll use the same account to submit your entry in June. If you took part in VAGH 2026, sign in with that account.</p>
+      <a class="button button-primary" id="signinBtn" href="login/login.html?next=/Vagh2027/register.html">Sign in or create account <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Not open yet -->
+    <section class="v27-state" id="st-soon" hidden>
+      <p class="eyebrow">Almost there</p>
+      <h2>Registration opens <span id="openDate">25 November 2026</span></h2>
+      <div class="v27-countdown" id="countdown" aria-live="off"></div>
+      <p>Come back when the countdown ends. Prices: <span id="soonPrices">₹299 per category in India (with paper pack), $5 from abroad</span>.</p>
+      <a class="button button-secondary" href="Vagh2027/">Read about VAGH 2027 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- Closed -->
+    <section class="v27-state" id="st-closed" hidden>
+      <p class="eyebrow">Registration</p>
+      <h2>Registration is closed</h2>
+      <p>Thank you for your interest in VAGH 2027. Follow SIOA for news of the next edition.</p>
+    </section>
+
+    <!-- Ticket -->
+    <section id="st-ticket" hidden>
+      <div class="v27-state" style="margin-bottom:22px">
+        <p class="eyebrow">You're in</p>
+        <h2>See you at VAGH 2027</h2>
+        <p id="ticketMsg">Your ticket is confirmed. We've saved it to your account, and you can come back to this page any time.</p>
+      </div>
+      <div class="v27-ticket">
+        <span class="v27-tag">VAGH 2027 · Ticket</span>
+        <p class="code" id="tCode">VAGH27-0000</p>
+        <dl>
+          <dt>Categories</dt><dd id="tCats"></dd>
+          <dt>Paid</dt><dd id="tPaid"></dd>
+          <dt>Paper packs</dt><dd id="tPacks"></dd>
+          <dt>Shipping</dt><dd id="tShip"></dd>
+          <dt>Competition begins</dt><dd>20 June 2027</dd>
+        </dl>
+      </div>
+      <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:12px">Questions? Write to <a href="mailto:sioa.paper@gmail.com" style="color:var(--gold-light)">sioa.paper@gmail.com</a> and include your ticket code.</p>
+    </section>
+
+    <!-- Form -->
+    <form id="regForm" novalidate hidden>
+      <section class="v27-panel">
+        <h2><span class="step">01</span>Categories</h2>
+        <p class="hint">Pick one, or both for the combo price.</p>
+        <div class="v27-choices">
+          <label class="v27-choice"><input type="checkbox" name="categories" value="folding"><strong>Folding</strong><span>Fold a model by any designer, and fold it beautifully.</span></label>
+          <label class="v27-choice"><input type="checkbox" name="categories" value="designing"><strong>Designing</strong><span>Design an original model of your own, and fold it.</span></label>
+        </div>
+      </section>
+
+      <section class="v27-panel">
+        <h2><span class="step">02</span>Where you live</h2>
+        <p class="hint">VAGH is open to people of Indian origin anywhere in the world.</p>
+        <div class="v27-choices">
+          <label class="v27-choice radio"><input type="radio" name="residence" value="india"><strong>In India</strong><span>Ticket + paper pack shipped to you · <b data-price="india.single">₹299</b> per category</span></label>
+          <label class="v27-choice radio"><input type="radio" name="residence" value="abroad"><strong>Outside India</strong><span>Ticket only, no paper · <b data-price="abroad.single">$5</b> per category</span></label>
+        </div>
+        <div class="v27-fields" id="abroadFields" style="margin-top:18px" hidden>
+          <div class="v27-field full">
+            <label for="origin_basis">How are you of Indian origin? <span class="req">*</span></label>
+            <select id="origin_basis" name="origin_basis">
+              <option value="">Select…</option>
+              <option value="indian_citizen_abroad">Indian citizen living abroad</option>
+              <option value="oci">Overseas Citizen of India (OCI)</option>
+              <option value="pio">Person of Indian origin (parent or grandparent from India)</option>
+            </select>
+          </div>
+          <div class="v27-field"><label for="country">Country you live in <span class="req">*</span></label><input id="country" name="country" autocomplete="country-name" maxlength="80"></div>
+          <div class="v27-field"><label for="city_abroad">City</label><input id="city_abroad" name="city_abroad" autocomplete="address-level2" maxlength="80"></div>
+        </div>
+      </section>
+
+      <section class="v27-panel">
+        <h2><span class="step">03</span>About you</h2>
+        <p class="hint">This is how your name appears on the leaderboard and certificates.</p>
+        <div class="v27-fields">
+          <div class="v27-field"><label for="full_name">Full name <span class="req">*</span></label><input id="full_name" name="full_name" autocomplete="name" maxlength="120" required></div>
+          <div class="v27-field"><label for="artist_name">Artist name</label><input id="artist_name" name="artist_name" maxlength="120"><p class="note">Optional. Shown publicly instead of your name, if you prefer.</p></div>
+          <div class="v27-field"><label for="email">Email</label><input id="email" name="email" readonly><p class="note">From your SIOA account.</p></div>
+          <div class="v27-field"><label for="phone">Phone (with country code) <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98xxxxxxxx" maxlength="25" required><p class="note">For delivery and competition updates only.</p></div>
+          <div class="v27-field"><label for="age">Age</label><input id="age" name="age" type="number" min="5" max="120" inputmode="numeric"></div>
+          <div class="v27-field"><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@yourhandle" maxlength="80"></div>
+        </div>
+      </section>
+
+      <section class="v27-panel" id="shipPanel" hidden>
+        <h2><span class="step">04</span>Shipping address</h2>
+        <p class="hint">Where should we send your paper pack? Indian addresses only.</p>
+        <div class="v27-fields">
+          <div class="v27-field full"><label for="address_line1">Address line 1 <span class="req">*</span></label><input id="address_line1" name="address_line1" autocomplete="address-line1" maxlength="200" placeholder="House / flat, building, street"></div>
+          <div class="v27-field full"><label for="address_line2">Address line 2</label><input id="address_line2" name="address_line2" autocomplete="address-line2" maxlength="200" placeholder="Area, landmark"></div>
+          <div class="v27-field"><label for="city">City <span class="req">*</span></label><input id="city" name="city" autocomplete="address-level2" maxlength="80"></div>
+          <div class="v27-field"><label for="state">State / UT <span class="req">*</span></label><select id="state" name="state" autocomplete="address-level1"><option value="">Select…</option></select></div>
+          <div class="v27-field"><label for="pincode">PIN code <span class="req">*</span></label><input id="pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}"></div>
+        </div>
+      </section>
+
+      <section class="v27-panel">
+        <h2><span class="step" id="declStep">04</span>Declaration</h2>
+        <label class="v27-check"><input type="checkbox" id="origin_declared"><span>I confirm that I am of Indian origin (a resident of India, an Indian citizen, an OCI cardholder or a person of Indian origin), that the details above are true, and that SIOA may ask for proof of eligibility.</span></label>
+        <label class="v27-check"><input type="checkbox" id="terms"><span>I understand the ticket is for VAGH 2027 only, that one registration is allowed per person, and that tickets are generally non-refundable once the paper pack has shipped.</span></label>
+      </section>
+
+      <div class="v27-summary">
+        <div><div class="total" id="sumTotal">-</div><div class="what" id="sumWhat">Choose your categories and where you live</div></div>
+        <button class="button button-primary" type="submit" id="payBtn" disabled>Pay &amp; get ticket <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="v27-error" id="formError" role="alert"></p>
+      <p style="text-align:center;margin-top:16px;color:#9c8f7a;font-size:11px">Payments are processed securely by Razorpay. SIOA never sees your card details.</p>
+    </form>
+  </main>
+
+  <footer class="site-footer"><a href="/" aria-label="SIOA home"><strong>SIOA</strong></a><nav class="footer-nav" aria-label="Footer navigation"><a href="/#about">About</a><a href="net/index.html">Artists</a><a href="competition/">Competition</a><a href="Blog/index.html">Magazine</a></nav><a class="footer-contact" href="mailto:sioa.paper@gmail.com">Write to us ↗</a></footer>
+  <div class="footer-bottom"><span>© 2026 Society of Indian Origami Artists.</span><span>Tradition in a different form.</span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script src="assets/home-editorial.js?v=20261004c"></script>
+  <script>
+  (() => {
+    const sb = window.supabase.createClient('https://zbgvgzzaejaxrgcjjovc.supabase.co', 'sb_publishable_gCLTB6WM95Iw6Txcf2fjCA_5fnXPw77');
+    const $ = (id) => document.getElementById(id);
+    const form = $('regForm');
+    const STATES = ['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+    STATES.forEach(s => $('state').add(new Option(s, s)));
+    const CAT_LABEL = { folding: 'Folding', designing: 'Designing' };
+    const SHIP_LABEL = { not_applicable: 'Not applicable (ticket only)', to_pack: 'Being prepared', packed: 'Packed, shipping soon', shipped: 'Shipped', delivered: 'Delivered', returned: 'Returned to us, we will contact you' };
+
+    let pricing = {}, config = null, user = null;
+    const fmt = (p) => !p ? '-' : p.currency === 'INR' ? '₹' + (p.amount_minor / 100).toLocaleString('en-IN') : '$' + (p.amount_minor / 100).toFixed(p.amount_minor % 100 ? 2 : 0);
+    const fmtMinor = (amt, cur) => fmt({ amount_minor: amt, currency: cur });
+
+    function show(id) {
+      ['st-loading', 'st-signin', 'st-soon', 'st-closed', 'st-ticket', 'regForm'].forEach(x => { $(x).hidden = x !== id; });
+    }
+    function showError(msg) { const e = $('formError'); e.textContent = msg; e.classList.toggle('show', !!msg); }
+
+    function renderTicket(r) {
+      $('tCode').textContent = r.ticket_code;
+      $('tCats').textContent = (r.categories || []).map(c => CAT_LABEL[c] || c).join(' + ');
+      $('tPaid').textContent = fmtMinor(r.amount_minor, r.currency) + (r.paid_at ? ' · ' + new Date(r.paid_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+      $('tPacks').textContent = r.paper_packs ? r.paper_packs + ' × (20 sheets, 25 cm double tissue)' : 'None (ticket only)';
+      let ship = SHIP_LABEL[r.shipping_status] || r.shipping_status;
+      if (r.tracking_number) ship += ' · ' + (r.courier ? r.courier + ' ' : '') + r.tracking_number;
+      $('tShip').textContent = ship;
+      if (r.residence === 'india') $('ticketMsg').textContent = 'Your ticket is confirmed and your paper pack is on our list. We will update the shipping status here when it goes out.';
+      show('st-ticket');
+    }
+
+    function countdown(target) {
+      const box = $('countdown');
+      const tick = () => {
+        const ms = target - Date.now();
+        if (ms <= 0) { location.reload(); return; }
+        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+        box.innerHTML = [[d, 'days'], [h, 'hours'], [m, 'min'], [s, 'sec']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><span>${l}</span></div>`).join('');
+      };
+      tick(); setInterval(tick, 1000);
+    }
+
+    // ── form behaviour ──
+    function current() {
+      const cats = [...form.querySelectorAll('input[name=categories]:checked')].map(i => i.value);
+      const res = (form.querySelector('input[name=residence]:checked') || {}).value || '';
+      return { cats, res, plan: cats.length === 2 ? 'combo' : 'single' };
+    }
+    function update() {
+      const { cats, res, plan } = current();
+      $('abroadFields').hidden = res !== 'abroad';
+      $('shipPanel').hidden = res !== 'india';
+      $('declStep').textContent = res === 'india' ? '05' : '04';
+      const p = cats.length && res ? pricing[res + '.' + plan] : null;
+      $('sumTotal').textContent = p ? fmt(p) : '-';
+      $('sumWhat').textContent = !cats.length ? 'Choose at least one category' : !res ? 'Tell us where you live'
+        : cats.map(c => CAT_LABEL[c]).join(' + ') + (res === 'india' ? ` · ${cats.length} paper pack${cats.length > 1 ? 's' : ''} shipped to you` : ' · ticket only');
+      $('payBtn').disabled = !p;
+    }
+    form.addEventListener('change', update);
+    $('pincode').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+
+    function validate() {
+      const { cats, res } = current();
+      const v = (id) => $(id).value.trim();
+      if (!cats.length) return 'Choose at least one category.';
+      if (!res) return 'Tell us whether you live in India or abroad.';
+      if (res === 'abroad') {
+        if (!v('origin_basis')) return 'Select how you are of Indian origin.';
+        if (!v('country') || /^india$/i.test(v('country'))) return 'Enter the country you live in.';
+      }
+      if (v('full_name').length < 2) return 'Enter your full name.';
+      if (!/^\+?\d{8,15}$/.test(v('phone').replace(/[\s()-]/g, ''))) return 'Enter a valid phone number, with country code.';
+      if (res === 'india') {
+        if (!v('address_line1') || !v('city') || !v('state')) return 'Enter your full shipping address.';
+        if (!/^[1-9]\d{5}$/.test(v('pincode'))) return 'Enter a valid 6-digit PIN code.';
+      }
+      if (!$('origin_declared').checked || !$('terms').checked) return 'Please tick both declarations.';
+      return '';
+    }
+
+    function payload() {
+      const { cats, res } = current();
+      const v = (id) => $(id).value.trim();
+      return {
+        action: 'create_order', categories: cats, residence: res,
+        full_name: v('full_name'), artist_name: v('artist_name'), phone: v('phone').replace(/[\s()-]/g, ''),
+        age: v('age'), instagram: v('instagram'),
+        origin_basis: res === 'india' ? 'indian_resident' : v('origin_basis'), origin_declared: $('origin_declared').checked,
+        country: res === 'india' ? 'India' : v('country'),
+        address_line1: v('address_line1'), address_line2: v('address_line2'),
+        city: res === 'india' ? v('city') : v('city_abroad'), state: res === 'india' ? v('state') : '', pincode: v('pincode'),
+      };
+    }
+
+    async function callFn(body) {
+      const { data, error } = await sb.functions.invoke('vagh2027-payment', { body });
+      if (error) {
+        let msg = 'Something went wrong. Please try again.';
+        try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (_) {}
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    function setBusy(busy, label) {
+      const b = $('payBtn');
+      b.disabled = busy;
+      b.innerHTML = busy ? (label || 'Please wait…') : 'Pay &amp; get ticket <span aria-hidden="true">→</span>';
+      if (!busy) update();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+      const err = validate();
+      if (err) { showError(err); return; }
+      setBusy(true, 'Preparing payment…');
+      try {
+        const order = await callFn(payload());
+        if (order.already_paid) { renderTicket(order.registration); return; }
+        if (!window.Razorpay) throw new Error('The payment window could not load. Check your connection or disable ad blockers, then try again.');
+        const rzp = new window.Razorpay({
+          key: order.key_id, order_id: order.order_id, amount: order.amount, currency: order.currency,
+          name: 'SIOA', description: 'VAGH 2027 ticket', prefill: order.prefill,
+          notes: { event: 'VAGH 2027' }, theme: { color: '#cfaa69' },
+          handler: async (resp) => {
+            setBusy(true, 'Confirming payment…');
+            try {
+              const out = await callFn({ action: 'verify', ...resp });
+              renderTicket(out.registration);
+            } catch (ex) {
+              setBusy(false);
+              showError(ex.message + ' If money was deducted, don\'t pay again. Your ticket will appear here within a few minutes, or write to sioa.paper@gmail.com with payment ID ' + resp.razorpay_payment_id + '.');
+            }
+          },
+          modal: { ondismiss: () => setBusy(false), confirm_close: true },
+        });
+        rzp.on('payment.failed', (r) => { showError('Payment failed: ' + ((r.error && r.error.description) || 'please try again') + '. No money has been taken for this attempt.'); });
+        rzp.open();
+      } catch (ex) {
+        setBusy(false);
+        showError(ex.message);
+      }
+    });
+
+    // ── boot ──
+    (async () => {
+      try {
+        const [{ data: cfg }, { data: prices }, { data: { session } }] = await Promise.all([
+          sb.from('vagh2027_config').select('*').eq('id', 1).maybeSingle(),
+          sb.from('vagh2027_pricing').select('*'),
+          sb.auth.getSession(),
+        ]);
+        config = cfg;
+        (prices || []).forEach(p => { pricing[p.residence + '.' + p.plan] = p; });
+        document.querySelectorAll('[data-price]').forEach(el => { const p = pricing[el.dataset.price]; if (p) el.textContent = fmt(p); });
+        user = session && session.user;
+
+        if (user) {
+          const { data: reg } = await sb.from('vagh2027_registrations').select('*').eq('user_id', user.id).maybeSingle();
+          if (reg && reg.status === 'paid') { renderTicket(reg); return; }
+          if (reg) prefill(reg);
+        }
+
+        const opens = config ? Date.parse(config.registration_opens_at) : Date.parse('2026-11-25T00:00:00+05:30');
+        const closes = config && config.registration_closes_at ? Date.parse(config.registration_closes_at) : null;
+        if (Date.now() < opens) {
+          $('openDate').textContent = new Date(opens).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+          const s = pricing['india.single'], a = pricing['abroad.single'];
+          if (s && a) $('soonPrices').textContent = `${fmt(s)} per category in India (with paper pack), ${fmt(a)} from abroad`;
+          countdown(opens); show('st-soon'); return;
+        }
+        if (closes && Date.now() >= closes) { show('st-closed'); return; }
+        if (!user) { show('st-signin'); return; }
+
+        $('email').value = user.email || '';
+        if (!$('full_name').value) {
+          const { data: prof } = await sb.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
+          $('full_name').value = (prof && prof.full_name) || (user.user_metadata && user.user_metadata.full_name) || '';
+        }
+        show('regForm'); update();
+      } catch (e) {
+        console.error(e);
+        $('st-loading').innerHTML = '<p>Could not load registration. Please refresh the page.</p>';
+      }
+    })();
+
+    function prefill(r) {
+      const set = (id, v) => { if (v != null && $(id)) $(id).value = v; };
+      (r.categories || []).forEach(c => { const i = form.querySelector(`input[name=categories][value="${c}"]`); if (i) i.checked = true; });
+      const ri = form.querySelector(`input[name=residence][value="${r.residence}"]`); if (ri) ri.checked = true;
+      set('full_name', r.full_name); set('artist_name', r.artist_name); set('phone', r.phone); set('age', r.age); set('instagram', r.instagram);
+      if (r.residence === 'india') { set('address_line1', r.address_line1); set('address_line2', r.address_line2); set('city', r.city); set('state', r.state); set('pincode', r.pincode); }
+      else { set('origin_basis', r.origin_basis); set('country', r.country); set('city_abroad', r.city); }
+    }
+  })();
+  </script>
+</body>
+</html>
