@@ -12,15 +12,53 @@ article+article{margin-top:64px}
 h1{font:500 min(13vw,94px)/1.1 Display,serif;letter-spacing:-.03em;margin:0 0 clamp(44px,8vh,84px)}
 h2{font:500 clamp(38px,6vw,58px)/1.1 Display,serif;color:#cfaa69;margin:0 0 20px}
 p{font-size:clamp(17px,2vw,21px);line-height:1.75;margin:0;white-space:pre-line;text-wrap:balance}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:#180403b0 url('/assets/sioa-second-arch-mobile.webp') center/cover no-repeat;background-blend-mode:multiply}
+main{padding:clamp(75px,19vh,210px) 0 70px}
+h1{font-size:clamp(42px,9vw,74px);letter-spacing:-.025em;margin-bottom:48px}
+h2{font-size:clamp(36px,4vw,50px);letter-spacing:-.02em;margin-bottom:14px}
+p{color:#beb3a1;font-size:16px;line-height:1.9}
+article{max-width:540px}
+a,summary,button{color:#cfaa69;font:600 15px Manrope,Arial,sans-serif;cursor:pointer}
+a{display:inline-block;margin:40px 0 24px;text-decoration:none;border-bottom:1px solid;padding:0 0 6px}
+a:hover,summary:hover{color:#eee8da}
+details{max-width:460px;margin:auto}
+summary{padding:12px;font-size:14px}
+form{text-align:left;background:#240d09;border:1px solid #cfaa6955;border-radius:8px;padding:24px;margin-top:12px;font-size:14px}
+form p{font-size:14px;margin-bottom:16px}
+input:not([type=checkbox]),button{display:block;width:100%;padding:12px;border:1px solid #cfaa6970;background:#180403;color:#eee8da;font:inherit;font-size:16px;margin:5px 0 16px;border-radius:4px}
+button{background:#cfaa69;color:#240d09;font-weight:700;margin:20px 0 0}
+#result{color:#eee8da;margin:12px 0 0}
 </style><main aria-label="Contributors">
 <h1>Contributors</h1>
 <section id="list"><article><h2>Charul Patil</h2><p>Thank you, Charul, for contributing to SIOA and helping us bring origami artists across India together.</p></article></section>
-<p id="status" role="status"></p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<p id="status" role="status"></p><a href="https://razorpay.me/@sioadonation" target="_blank" rel="noopener noreferrer">Contribute via Razorpay &nbsp; ↗</a>
+<details><summary>Already contributed? Add your name</summary>
+<form id="credit" method="post">
+<p>Enter the payment ID from your Razorpay receipt. SIOA will check it privately before listing your name. Skip this form to stay anonymous on this page.</p>
+<label>Display name<input id="person" autocomplete="name" maxlength="100" required pattern=".*\S.*"></label>
+<label>Razorpay payment ID<input id="receipt" placeholder="pay_…" autocomplete="off" autocapitalize="none" spellcheck="false" required pattern="pay_[a-zA-Z0-9]{8,32}" title="Use the payment ID starting with pay_ from your receipt."></label>
+<label><input type="checkbox" required> I agree to have my display name published on SIOA.</label>
+<button disabled>Submit for review</button>
+<p id="result" role="status"></p></form></details></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 const status=document.querySelector('#status')
 try {
  const db=window.supabase.createClient('https://zbgvgzzaejaxrgcjjovc.supabase.co','sb_publishable_gCLTB6WM95Iw6Txcf2fjCA_5fnXPw77')
 
+ const form=document.querySelector('#credit'),submit=form.querySelector('button'),result=form.querySelector('#result')
+ submit.disabled=false
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ submit.disabled=true
+ result.textContent='Submitting…'
+ try{
+ const {error}=await db.from('sioa_credit_requests').insert({display_name:form.querySelector('#person').value.trim(),payment_id:form.querySelector('#receipt').value.trim()})
+ if(error)throw error
+ form.reset()
+ result.textContent='Thank you! Your name is awaiting review.'
+ }catch{result.textContent='Could not submit. Check your payment ID and try again.';submit.disabled=false}
+ }
+ async function updateList(){
  const {data,error}=await db.from('sioa_contributors').select('name,message').order('added')
  if(error || !data.length) throw error
  document.querySelector('#list').replaceChildren(...data.map(row=>{
@@ -30,5 +68,10 @@ try {
  entry.append(title,note)
  return entry
  }))
+ status.textContent=''
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateList().catch(()=>{})})
+ setInterval(()=>{if(!document.hidden)updateList().catch(()=>{})},60000)
+ await updateList()
 } catch {status.textContent='The full list could not load. Please refresh to try again.'}
 </script></html>
