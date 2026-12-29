@@ -28,9 +28,13 @@ form p{font-size:14px;margin-bottom:16px}
 input:not([type=checkbox]),button{display:block;width:100%;padding:12px;border:1px solid #cfaa6970;background:#180403;color:#eee8da;font:inherit;font-size:16px;margin:5px 0 16px;border-radius:4px}
 button{background:#cfaa69;color:#240d09;font-weight:700;margin:20px 0 0}
 #result{color:#eee8da;margin:12px 0 0}
+h1{margin-bottom:18px}.thanks{max-width:560px;margin:auto}h2{font:700 12px Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;margin:44px 0 14px}
+#list{list-style:none;padding:0;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;font:500 clamp(29px,4vw,40px)/1.25 Display,serif;overflow-wrap:anywhere}
 </style><main aria-label="Contributors">
-<h1>Contributors</h1>
-<section id="list"><article><h2>Charul Patil</h2><p>Thank you, Charul, for contributing to SIOA and helping us bring origami artists across India together.</p></article></section>
+<h1>Thank you</h1>
+<p class="thanks">Your contributions help SIOA bring origami artists across India together to share their work and learn from one another. We’re grateful for your support.</p>
+<h2>Contributors</h2>
+<ul id="list"><li>Charul Patil</li></ul>
 <p id="status" role="status"></p><a href="https://razorpay.me/@sioadonation" target="_blank" rel="noopener noreferrer">Contribute via Razorpay &nbsp; ↗</a>
 <details><summary>Already contributed? Add your name</summary>
 <form id="credit" method="post">
@@ -59,13 +63,11 @@ try {
  }catch{result.textContent='Could not submit. Check your payment ID and try again.';submit.disabled=false}
  }
  async function updateList(){
- const {data,error}=await db.from('sioa_contributors').select('name,message').order('added')
+ const {data,error}=await db.from('sioa_contributors').select('name').order('added')
  if(error || !data.length) throw error
  document.querySelector('#list').replaceChildren(...data.map(row=>{
- const entry=document.createElement('article'),title=document.createElement('h2'),note=document.createElement('p')
- title.textContent=row.name
- note.textContent=row.message
- entry.append(title,note)
+ const entry=document.createElement('li')
+ entry.textContent=row.name
  return entry
  }))
  status.textContent=''
