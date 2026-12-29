@@ -6,28 +6,14 @@
 @font-face{font-family:Manrope;src:url(/assets/fonts/manrope-latin.woff2);font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
 body{margin:auto;width:min(90%,1040px);min-height:100vh;background:radial-gradient(ellipse at top,#501812,transparent 75%),#240907;color:#fff3dc;font:16px/1.65 Manrope,sans-serif}
-header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;font-size:14px;gap:15px}
-header{border-bottom:1px solid #edce962e}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
-strong{font:600 34px Display,serif;letter-spacing:.06em}
-.intro{text-align:center;margin:clamp(45px,8vh,96px) auto}
-small{display:flex;align-items:center;justify-content:center;gap:18px;color:#efc384;text-transform:uppercase;letter-spacing:.26em;font-size:11px;font-weight:700}
-small:before,small:after{content:"";width:45px;height:1px;background:#efc38488}
-h1,h2{font:500 min(13.7vw,102px)/1.1 Display,serif;letter-spacing:-.035em;margin:12px 0 16px}
-.intro p{max-width:540px;margin:auto;color:#e1cbbb;text-wrap:balance}
-article{position:relative;isolation:isolate;background:linear-gradient(112deg,#fff9ed,#f4e3c7);color:#381410;padding:clamp(28px,5vw,64px);text-align:center;margin-bottom:24px;box-shadow:0 20px 48px #12040344;overflow-wrap:anywhere}
-article:before{content:"";position:absolute;inset:12px;border:1px solid #a876454d;pointer-events:none}
-
-h2{font-size:clamp(46px,6vw,74px);margin:0 0 18px;color:#85291b}
-article p{max-width:52ch;margin:auto;font-size:clamp(16px,1.55vw,19px);line-height:1.75;white-space:pre-line}
-footer{color:#dcbf9f;font-size:13px;padding-bottom:45px}footer a{white-space:nowrap}
-@media(max-width:680px){article{padding:36px 28px}.intro p{font-size:15px}footer{font-size:12px}}
-</style>
-<header><a href="/"><strong>SIOA</strong></a><a href="/">← Back to home</a></header>
-<main><div class="intro"><small>With gratitude</small><h1>Contributors</h1>
-<p>We thank the people who help origami artists across India meet, fold and learn from one another.</p></div>
+main{padding:clamp(64px,16vh,180px) 0;text-align:center}
+article{max-width:650px;margin:auto;overflow-wrap:anywhere}
+article+article{margin-top:64px}
+h2{font:500 clamp(48px,8vw,86px)/1.1 Display,serif;color:#efc384;margin:0 0 20px}
+p{font-size:clamp(17px,2vw,21px);line-height:1.75;margin:0;white-space:pre-line;text-wrap:balance}
+</style><main aria-label="Contributors">
 <section id="list"><article><h2>Charul</h2><p>Thank you, Charul, for contributing to SIOA and helping us bring origami artists across India together.</p></article></section>
-<p id="status" role="status"></p></main><footer>Society of Indian Origami Artists<a href="mailto:sioa.paper@gmail.com">Write to us ↗</a></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<p id="status" role="status"></p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
 const status=document.querySelector('#status')
 try {
