@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Manage Contributors | SIOA</title>
+<link rel="stylesheet" href="/assets/home-editorial.css?v=20261004d">
+<style>
+body{background:#280907;color:#eee8da;font:17px/1.65 Manrope,sans-serif;margin:auto;width:min(88%,850px);padding:4vh 0 12vh}
+header,article{border-bottom:1px solid #cfaa6960;padding:24px 0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:9vh}
+a,button{color:#cfaa69}h1,h2,header strong{font:500 clamp(39px,10vw,90px)/1.08 'Cormorant Garamond',serif;margin:0}
+header strong{font-size:32px}h2{font-size:44px;color:#cfaa69}article{padding:38px 0;overflow-wrap:anywhere}
+p{max-width:56ch}small{color:#cfaa69;text-transform:uppercase;letter-spacing:.18em}
+input,textarea,button{display:block;background:#240d09;color:inherit;width:100%;font:inherit;border:1px solid #cfaa6980;padding:12px;margin:8px 0 22px;box-sizing:border-box}
+button{background:#cfaa69;color:#280907;cursor:pointer}button:disabled{opacity:.6}
+</style>
+<header><a href="/"><strong>SIOA</strong></a><a href="/">← Home</a></header>
+<main>
+<small>SIOA administration</small><h1>Contributors</h1>
+<p><a href="./">View public page ↗</a></p>
+<div id="editor"></div><p role="status" id="status">Checking access…</p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+const status=document.querySelector('#status')
+try {
+ const db=window.supabase.createClient('https://zbgvgzzaejaxrgcjjovc.supabase.co','sb_publishable_gCLTB6WM95Iw6Txcf2fjCA_5fnXPw77')
+
+ const {data:{user}}=await db.auth.getUser()
+ if(!user) status.innerHTML='Please <a href="/login/login.html">sign in to SIOA</a> and reopen this page.'
+ else {
+ const {data,error}=await db.rpc('sioa_contributor_form')
+ if(error) throw error
+ if(!data) status.textContent='Only the site owner can add contributors.'
+ else {
+ status.textContent=''
+ document.querySelector('#editor').innerHTML=data
+ const form=document.querySelector('form'),button=form.querySelector('button')
+ db.auth.onAuthStateChange((event,session)=>{if(session?.user.id!==user.id){form.remove();status.textContent='Please reopen this page after signing in.'}})
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ const name=form.elements.person.value.trim(),message=form.elements.note.value.trim()
+ if(!name||!message){status.textContent='Enter a name and message.';return}
+ button.disabled=true
+ status.textContent='Publishing…'
+ try{
+ const {error}=await db.from('sioa_contributors').insert({name,message})
+ if(error) throw error
+ form.reset()
+ status.textContent=name+' is now on the public Contributors page.'
+ }catch(err){status.textContent=err.code==='23505'?'This name is already listed.':'Could not publish. Check your sign-in and try again.'}
+ finally{button.disabled=false}
+ }
+ }
+ }
+} catch {status.textContent='Could not check access. Please reload.'}
+</script></html>
