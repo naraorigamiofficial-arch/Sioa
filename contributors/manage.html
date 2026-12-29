@@ -32,7 +32,36 @@ try {
  status.textContent=''
  document.querySelector('#editor').innerHTML=data
  const form=document.querySelector('form'),button=form.querySelector('button')
- db.auth.onAuthStateChange((event,session)=>{if(session?.user.id!==user.id){form.remove();status.textContent='Please reopen this page after signing in.'}})
+ db.auth.onAuthStateChange((event,session)=>{if(session?.user.id!==user.id){document.querySelector("#editor").replaceChildren();status.textContent='Please reopen this page after signing in.'}})
+ const queue=document.createElement('section')
+ document.querySelector('#editor').append(queue)
+ queue.innerHTML='<h2>Contribution requests</h2><p>Check the payment ID against captured payments for @sioadonation in Razorpay before publishing. Dismiss removes only the private request.</p>'
+ async function refresh(){
+ const {data:rows,error}=await db.from('sioa_credit_requests').select('id,display_name,payment_id').order('created_at').limit(50)
+ queue.querySelectorAll('article').forEach(a=>a.remove())
+ if(error){status.textContent='Could not load requests.';return}
+ for(const row of rows){
+ const a=document.createElement('article'),use=document.createElement('button'),dismiss=document.createElement('button')
+ a.style.overflowWrap='anywhere'
+ a.textContent=row.display_name+' · '+row.payment_id
+ use.textContent='Fill in thank-you'
+ use.onclick=()=>{
+ form.elements.person.value=row.display_name
+ form.elements.note.value='Thank you, '+row.display_name+', for supporting SIOA and helping bring origami artists across India together.'
+ form.elements.note.focus()
+ }
+ dismiss.textContent='Dismiss request'
+ dismiss.onclick=async()=>{
+ if(!confirm('Remove this private request?'))return
+ const {error}=await db.from('sioa_credit_requests').delete().eq('id',row.id)
+ if(error)status.textContent='Could not dismiss request.'
+ else refresh()
+ }
+ a.append(use,dismiss)
+ queue.append(a)
+ }
+ }
+ refresh()
  form.onsubmit=async e=>{
  e.preventDefault()
  const name=form.elements.person.value.trim(),message=form.elements.note.value.trim()
