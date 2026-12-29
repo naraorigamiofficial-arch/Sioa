@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contributors | SIOA</title>
+<link rel="stylesheet" href="/assets/home-editorial.css?v=20261004d">
+<style>
+body{background:#280907;color:#eee8da;font:17px/1.65 Manrope,sans-serif;margin:auto;width:min(88%,850px);padding:4vh 0 12vh}
+header,article{border-bottom:1px solid #cfaa6960;padding:24px 0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:9vh}
+a,button{color:#cfaa69}h1,h2,header strong{font:500 clamp(39px,10vw,90px)/1.08 'Cormorant Garamond',serif;margin:0}
+header strong{font-size:32px}h2{font-size:44px;color:#cfaa69}article{padding:38px 0;overflow-wrap:anywhere}
+p{max-width:56ch}small{color:#cfaa69;text-transform:uppercase;letter-spacing:.18em}
+input,textarea,button{display:block;background:#240d09;color:inherit;width:100%;font:inherit;border:1px solid #cfaa6980;padding:12px;margin:8px 0 22px;box-sizing:border-box}
+button{background:#cfaa69;color:#280907;cursor:pointer}button:disabled{opacity:.6}
+</style>
+<header><a href="/"><strong>SIOA</strong></a><a href="/">← Home</a></header>
+<main>
+<small>With gratitude</small><h1>Contributors</h1>
+<p>Every time we gather around a table to fold, someone has helped make it possible. Here we thank the people who have contributed to SIOA.</p>
+<section id="list"><article><h2>Charul</h2><p>Thank you, Charul, for contributing to SIOA and helping us bring origami artists across India together.</p></article></section>
+<p id="status" role="status"></p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+const status=document.querySelector('#status')
+try {
+ const db=window.supabase.createClient('https://zbgvgzzaejaxrgcjjovc.supabase.co','sb_publishable_gCLTB6WM95Iw6Txcf2fjCA_5fnXPw77')
+
+ const {data,error}=await db.from('sioa_contributors').select('name,message').order('added')
+ if(error || !data.length) throw error
+ document.querySelector('#list').replaceChildren(...data.map(row=>{
+ const entry=document.createElement('article'),title=document.createElement('h2'),note=document.createElement('p')
+ title.textContent=row.name
+ note.textContent=row.message
+ entry.append(title,note)
+ return entry
+ }))
+} catch {status.textContent='The full list could not load. Please refresh to try again.'}
+</script></html>
