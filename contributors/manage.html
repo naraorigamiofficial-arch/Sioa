@@ -32,6 +32,7 @@ try {
  status.textContent=''
  document.querySelector('#editor').innerHTML=data
  const form=document.querySelector('form'),button=form.querySelector('button')
+ form.elements.note?.closest('label')?.remove()
  db.auth.onAuthStateChange((event,session)=>{if(session?.user.id!==user.id){document.querySelector("#editor").replaceChildren();status.textContent='Please reopen this page after signing in.'}})
  const queue=document.createElement('section')
  document.querySelector('#editor').append(queue)
@@ -44,11 +45,10 @@ try {
  const a=document.createElement('article'),use=document.createElement('button'),dismiss=document.createElement('button')
  a.style.overflowWrap='anywhere'
  a.textContent=row.display_name+' · '+row.payment_id
- use.textContent='Fill in thank-you'
+ use.textContent='Use this name'
  use.onclick=()=>{
  form.elements.person.value=row.display_name
- form.elements.note.value='Thank you, '+row.display_name+', for supporting SIOA and helping bring origami artists across India together.'
- form.elements.note.focus()
+ form.elements.person.focus()
  }
  dismiss.textContent='Dismiss request'
  dismiss.onclick=async()=>{
@@ -64,12 +64,12 @@ try {
  refresh()
  form.onsubmit=async e=>{
  e.preventDefault()
- const name=form.elements.person.value.trim(),message=form.elements.note.value.trim()
- if(!name||!message){status.textContent='Enter a name and message.';return}
+ const name=form.elements.person.value.trim()
+ if(!name){status.textContent='Enter a name.';return}
  button.disabled=true
  status.textContent='Publishing…'
  try{
- const {error}=await db.from('sioa_contributors').insert({name,message})
+ const {error}=await db.from('sioa_contributors').insert({name})
  if(error) throw error
  form.reset()
  status.textContent=name+' is now on the public Contributors page.'
