@@ -29,7 +29,13 @@ input:not([type=checkbox]),form button{display:block;width:100%;padding:12px;bor
 form button{background:var(--gold);color:#240d09;font-weight:700;margin:20px 0 0}
 #result{color:var(--text);margin:12px 0 0}
 h1{margin-bottom:18px}.thanks{max-width:560px;margin:auto}h2{font:700 12px Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;margin:44px 0 14px}
-#list{list-style:none;padding:0;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;font:500 clamp(29px,4vw,40px)/1.25 Display,serif;overflow-wrap:anywhere}
+.roster{max-width:560px;margin:48px auto 0;text-align:left}
+.roster h2{margin:0 0 14px}
+#list{list-style:none;padding:0;margin:0;counter-reset:person;border-top:1px solid #cfaa6970}
+#list li{counter-increment:person;display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:center;padding:16px 4px;border-bottom:1px solid #cfaa6955;font:500 clamp(26px,4vw,32px)/1.25 Display,serif;overflow-wrap:anywhere}
+#list li::before{content:counter(person,decimal-leading-zero);font:600 13px Manrope,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+main a{margin:36px 0 8px;background:var(--gold);color:var(--panel);padding:15px 26px;border:0;border-radius:5px;font-weight:700}
+main a:hover{background:var(--gold-light);color:var(--panel)}
 main{width:min(90%,1040px);margin:auto;flex:1;padding:clamp(55px,10vh,110px) 0}
 </style><body><header class="site-header">
     <a class="brand" href="/" aria-label="SIOA home">SIOA</a>
@@ -42,9 +48,9 @@ main{width:min(90%,1040px);margin:auto;flex:1;padding:clamp(55px,10vh,110px) 0}
   </header><main aria-label="Contributors">
 <h1>Thank you</h1>
 <p class="thanks">Your contributions help SIOA bring origami artists across India together to share their work and learn from one another. We’re grateful for your support.</p>
-<h2>Contributors</h2>
-<ul id="list"><li>Charul Patil</li></ul>
-<p id="status" role="status"></p><a href="https://razorpay.me/@sioadonation" target="_blank" rel="noopener noreferrer">Contribute via Razorpay &nbsp; ↗</a>
+<section class="roster" aria-labelledby="roster-title"><h2 id="roster-title">Contributors</h2>
+<ol id="list"><li>Charul Patil</li></ol></section>
+<p id="status" role="status"></p><a href="https://razorpay.me/@sioadonation" target="_blank" rel="noopener noreferrer">Contribute via Razorpay</a>
 <details><summary>Already contributed? Add your name</summary>
 <form id="credit" method="post">
 <p>Enter the payment ID from your Razorpay receipt. SIOA will check it privately before listing your name. Skip this form to stay anonymous on this page.</p>
